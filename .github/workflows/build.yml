@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Git clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: 📦 Build
         run: |
           docker build -t docker.io/skpr/lambda-eks-event-cloudwatch:latest .
