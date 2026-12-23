@@ -1,4 +1,6 @@
-FROM golang:1.22 as build
+FROM golang:1.26 AS build
+# Let Go download the version set in go.mod when it is newer than this image.
+ENV GOTOOLCHAIN=auto
 ADD . /go/src/github.com/skpr/lambda-eks-event-cloudwatch
 WORKDIR /go/src/github.com/skpr/lambda-eks-event-cloudwatch
 RUN go fmt ./...
